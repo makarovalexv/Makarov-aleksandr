@@ -1,0 +1,1248 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f7fa;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Боковая панель */
+.sidebar {
+    width: 260px;
+    background: #0f172a;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.sidebar-brand h3 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: #3b82f6;
+}
+
+.sidebar-brand p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background: #1e293b;
+    color: #fff;
+}
+
+.nav-item.active {
+    background: #1e3a8a;
+    color: #fff;
+    border-left-color: #3b82f6;
+}
+
+.nav-item span {
+    font-size: 18px;
+}
+
+.sidebar-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #1e293b;
+    font-size: 13px;
+}
+
+.sidebar-footer .text-muted {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* Основной контент */
+.main-content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 30px;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Фильтры */
+.filters-bar {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.search-input {
+    margin-bottom: 15px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background: #f1f5f9;
+}
+
+.filter-btn.active {
+    background: #3b82f6;
+    color: #fff;
+    border-color: #3b82f6;
+}
+
+/* Таблица */
+.table-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+}
+
+.table td {
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+/* Статусы */
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-AVAILABLE {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-RENTED {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-MAINTENANCE {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-BROKEN {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-RETIRED {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.status-ACTIVE {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-RETURNED {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-OVERDUE {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-CANCELLED {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* Кнопки действий */
+.action-btn {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+.action-btn:hover {
+    text-decoration: underline;
+}
+
+.action-btn.danger {
+    color: #ef4444;
+}
+
+/* Отчёты */
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.report-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.report-card:hover {
+    transform: translateY(-2px);
+}
+
+.report-card h4 {
+    margin: 0 0 10px;
+    color: #0f172a;
+}
+
+.report-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .app-layout {
+        flex-direction: column;
+    }
+}
+/* ===== Экран оформления договора ===== */
+.contract-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 25px;
+    align-items: start;
+}
+
+.contract-card,
+.calc-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.contract-card h3 {
+    margin: 0 0 20px;
+    font-size: 18px;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Бейдж постоянного клиента */
+.client-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 12px;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.client-badge.hidden { display: none; }
+
+/* Информация об инвентаре */
+.inventory-info {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #f1f5f9;
+    border-left: 3px solid #3b82f6;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #334155;
+}
+
+.inventory-info.hidden { display: none; }
+
+/* Кнопки тарифа */
+.tariff-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.tariff-btn {
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    transition: all 0.2s;
+}
+
+.tariff-btn:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+.tariff-btn.active {
+    background: #3b82f6;
+    color: #fff;
+    border-color: #3b82f6;
+}
+
+/* Метка продолжительности */
+.duration-label {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Карточка расчёта */
+.calc-card h3 {
+    margin: 0 0 20px;
+    font-size: 16px;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    color: #475569;
+}
+
+.calc-row strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.discount-row strong {
+    color: #16a34a;
+}
+
+.calc-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0 12px;
+    margin-top: 5px;
+    border-top: 2px solid #e2e8f0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.calc-total strong {
+    font-size: 28px;
+    color: #0f172a;
+}
+
+.deposit-row {
+    background: #f8fafc;
+    margin: 0 -25px;
+    padding: 12px 25px;
+    border-radius: 0 0 12px 12px;
+}
+
+.deposit-row strong {
+    color: #0369a1;
+}
+
+/* Кнопка оформления */
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #1d4ed8;
+}
+
+.btn-submit:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Блок печатных форм */
+.docs-block {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.docs-block h4 {
+    margin: 0 0 12px;
+    font-size: 11px;
+    color: #64748b;
+    letter-spacing: 1px;
+}
+
+.btn-doc {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #334155;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn-doc:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    background: #f8fafc;
+}
+
+.btn-doc:last-child {
+    margin-bottom: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .contract-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== Экран приёмки и штрафов ===== */
+.contract-select-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.contract-select-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.hidden { display: none !important; }
+
+/* Карточка информации о договоре */
+.return-header-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border-left: 4px solid #3b82f6;
+}
+
+.return-header-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.return-header-main h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.overdue-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.return-header-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detail-label {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-row strong {
+    font-size: 14px;
+    color: #0f172a;
+}
+
+/* Основная раскладка */
+.return-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 25px;
+    align-items: start;
+}
+
+.return-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.return-card h3 {
+    margin: 0 0 18px;
+    font-size: 17px;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+/* Опции состояния */
+.condition-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.condition-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.condition-option:hover {
+    border-color: #94a3b8;
+}
+
+.condition-option input[type="radio"] {
+    margin-top: 3px;
+    accent-color: #3b82f6;
+}
+
+.condition-option.good {
+    border-color: #dcfce7;
+    background: #f0fdf4;
+}
+
+.condition-option.good:hover {
+    border-color: #16a34a;
+}
+
+.condition-option.bad {
+    border-color: #fee2e2;
+    background: #fef2f2;
+}
+
+.condition-option.bad:hover {
+    border-color: #dc2626;
+}
+
+.option-text {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.4;
+}
+
+/* Блок удержания за ремонт */
+#damageInputBlock {
+    margin-top: 15px;
+    padding: 15px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
+
+#damageInputBlock label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #991b1b;
+    margin-bottom: 8px;
+}
+
+.damage-note {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 25px 0;
+}
+
+.section-note {
+    font-size: 13px;
+    color: #64748b;
+    margin: -10px 0 15px;
+}
+
+/* Блок продления */
+.extend-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.extend-inputs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.extend-inputs input {
+    width: 120px;
+}
+
+.extend-label {
+    font-size: 14px;
+    color: #475569;
+}
+
+.extend-cost {
+    font-size: 14px;
+    color: #475569;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.extend-cost strong {
+    color: #0f172a;
+    font-size: 16px;
+}
+
+.btn-extend {
+    padding: 12px;
+    background: #d97706;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-extend:hover {
+    background: #b45309;
+}
+
+.success-message {
+    margin-top: 15px;
+    padding: 14px 18px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #166534;
+    line-height: 1.5;
+}
+
+/* Правая колонка расчёта */
+.return-sidebar .calc-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.return-sidebar .calc-card h3 {
+    margin: 0 0 18px;
+    font-size: 16px;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.return-sidebar .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    color: #475569;
+}
+
+.return-sidebar .calc-row strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.overdue-row strong {
+    color: #dc2626;
+}
+
+.damage-row strong {
+    color: #dc2626;
+}
+
+.extend-row strong {
+    color: #d97706;
+}
+
+.return-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0 12px;
+    margin-top: 5px;
+    border-top: 2px solid #e2e8f0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.return-total strong {
+    font-size: 26px;
+    color: #16a34a;
+}
+
+.final-row {
+    background: #fef3c7;
+    margin: 0 -25px;
+    padding: 12px 25px;
+    border-radius: 0 0 12px 12px;
+}
+
+.final-row strong {
+    color: #92400e;
+    font-size: 18px;
+}
+
+.btn-success {
+    background: #16a34a !important;
+    margin-top: 15px;
+}
+
+.btn-success:hover {
+    background: #15803d !important;
+}
+
+.return-sidebar .btn-doc {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #334155;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.return-sidebar .btn-doc:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+@media (max-width: 1024px) {
+    .return-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== Экран клиентов и скидок ===== */
+.client-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    font-size: 32px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    border-radius: 12px;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+/* Таблица клиентов */
+#clientsTable td {
+    vertical-align: middle;
+}
+
+.client-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.client-status-regular {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.client-status-new {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.discount-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.discount-badge.zero {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* Модальное окно клиента */
+.form-check-input:checked {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}
+
+.discount-presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.preset-btn {
+    padding: 8px 16px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    transition: all 0.2s;
+}
+
+.preset-btn:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    background: #f8fafc;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Карточка просмотра клиента */
+.client-card-view {
+    padding: 10px;
+}
+
+.client-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.client-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #fff;
+}
+
+.client-info h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.client-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.client-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.detail-icon {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.detail-label {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 15px;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.client-stats-view {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.client-stats-view h4 {
+    margin: 0 0 15px;
+    font-size: 16px;
+    color: #0f172a;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.mini-stat {
+    text-align: center;
+    padding: 15px;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.mini-stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #3b82f6;
+    margin-bottom: 5px;
+}
+
+.mini-stat-label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Импорт */
+.import-info {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.import-info p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #0369a1;
+    font-weight: 600;
+}
+
+.import-info ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: #0c4a6e;
+}
+
+.import-info li {
+    margin-bottom: 5px;
+}
+
+#importClientsResult {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#importClientsResult.success {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+#importClientsResult.error {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+@media (max-width: 768px) {
+    .client-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .client-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .client-details {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== Карточки статистики ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 4px;
+}
